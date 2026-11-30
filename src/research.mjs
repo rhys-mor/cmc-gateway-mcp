@@ -232,6 +232,12 @@ export async function buildTradingSnapshot({ assets = ['BTC', 'AAVE', 'ADA'], in
     relative_strength: relativeStrength,
     microstructure,
     defi_fundamentals: defiFundamentals,
+    // Operational risk gate – read‑only, zero‑cost placeholder.
+    // Future implementations may integrate official status feeds (e.g., Bitso, USDC issuer).
+    operational_risk_gate: {
+      status: 'NOT_RELEVANT',
+      reason: 'No operational risk data source integrated'
+    },
     guardrails: {
       no_manipulation_claim_without_evidence: true,
       high_trap_risk_requires_confirmation: true,
